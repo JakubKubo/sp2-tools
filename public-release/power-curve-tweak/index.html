@@ -13,68 +13,19 @@
       width: 100%;
       height: 100vh;
       overflow: hidden;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #ffffff;
-      color: #0f172a;
-      display: flex;
-      flex-direction: column;
     }
-    .top-bar {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      padding: 10px 14px;
-      background: #1e2229;
-      color: #f1f5f9;
-      border-bottom: 1px solid #2e3440;
-      flex: 0 0 auto;
-    }
-    .top-bar strong {
-      white-space: nowrap;
-      font-size: 0.95rem;
-    }
-    #sp2-output {
-      flex: 1;
-      background: #0f1115;
-      color: #86efac;
-      border: 1px solid #2e3440;
-      border-radius: 6px;
-      padding: 6px 10px;
-      font-family: ui-monospace, monospace;
-      font-size: 0.9rem;
-    }
-    button {
-      background: #2563eb;
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      padding: 7px 14px;
-      cursor: pointer;
-      white-space: nowrap;
-      font-weight: 600;
-    }
-    button:hover { background: #1d4ed8; }
     #calculator {
-      flex: 1 1 auto;
       width: 100%;
-      min-height: 500px;
+      height: 100%;
     }
   </style>
 </head>
 <body>
-  <div class="top-bar">
-    <strong>SP2 Code:</strong>
-    <input id="sp2-output" type="text" readonly placeholder="Loading graph..." />
-    <button id="copy-btn" type="button">Copy</button>
-  </div>
-
   <div id="calculator"></div>
 
   <script>
     (() => {
       const elt = document.getElementById('calculator');
-      const outputEl = document.getElementById('sp2-output');
-      const copyBtn = document.getElementById('copy-btn');
 
       const Calc = Desmos.GraphingCalculator(elt, {
         expressions: true,
@@ -104,8 +55,6 @@
           +(M[i] || 0).toFixed(3)
         ].join(',')).join('|');
 
-        outputEl.value = code;
-
         const note = Calc.getState().expressions.list.find(
           e => e.type === 'text' && typeof e.text === 'string' && e.text.startsWith('SP2_CODE')
         );
@@ -124,17 +73,7 @@
         .then(state => {
           Calc.setState(state);
           update();
-        })
-        .catch(err => {
-          outputEl.value = 'graph-state.json load failed: ' + err.message;
         });
-
-      copyBtn.addEventListener('click', async () => {
-        if (!outputEl.value) return;
-        await navigator.clipboard.writeText(outputEl.value);
-        copyBtn.textContent = 'Copied!';
-        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
-      });
     })();
   </script>
 </body>
