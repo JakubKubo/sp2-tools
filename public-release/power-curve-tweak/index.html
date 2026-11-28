@@ -10,10 +10,12 @@
     html, body {
       margin: 0;
       padding: 0;
-      height: 100%;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
       font-family: system-ui, -apple-system, sans-serif;
-      background: #121417;
-      color: #f1f5f9;
+      background: #ffffff;
+      color: #0f172a;
       display: flex;
       flex-direction: column;
     }
@@ -23,7 +25,9 @@
       align-items: center;
       padding: 10px 14px;
       background: #1e2229;
+      color: #f1f5f9;
       border-bottom: 1px solid #2e3440;
+      flex: 0 0 auto;
     }
     .top-bar strong {
       white-space: nowrap;
@@ -51,8 +55,9 @@
     }
     button:hover { background: #1d4ed8; }
     #calculator {
-      flex: 1;
+      flex: 1 1 auto;
       width: 100%;
+      min-height: 500px;
     }
   </style>
 </head>
@@ -90,24 +95,18 @@
         const ay = helpers.ay.listValue || [];
         const m = helpers.m.listValue || [];
         const M = helpers.M.listValue || [];
+        if (!ax.length || ax.length !== m.length) return;
 
-        if (!ax.length || !ay.length) {
-          outputEl.value = 'Missing A.x or A.y in graph';
-          return;
-        }
-
-        const count = Math.min(ax.length, ay.length);
-        const code = Array.from({ length: count }, (_, i) => [
+        const code = ax.map((_, i) => [
           +ax[i].toFixed(3),
           +ay[i].toFixed(3),
-          +(m[i] ?? 0).toFixed(3),
-          +(M[i] ?? 0).toFixed(3)
+          +(m[i] || 0).toFixed(3),
+          +(M[i] || 0).toFixed(3)
         ].join(',')).join('|');
 
         outputEl.value = code;
 
-        const state = Calc.getState();
-        const note = state.expressions.list.find(
+        const note = Calc.getState().expressions.list.find(
           e => e.type === 'text' && typeof e.text === 'string' && e.text.startsWith('SP2_CODE')
         );
         if (note && note.text !== 'SP2_CODE:\n' + code) {
@@ -115,4 +114,28 @@
         }
       };
 
-      Object.values(helpers).forEach
+      Object.values(helpers).forEach(h => h.observe('listValue', update));
+
+      fetch('./graph-state.json')
+        .then(r => {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(state => {
+          Calc.setState(state);
+          update();
+        })
+        .catch(err => {
+          outputEl.value = 'graph-state.json load failed: ' + err.message;
+        });
+
+      copyBtn.addEventListener('click', async () => {
+        if (!outputEl.value) return;
+        await navigator.clipboard.writeText(outputEl.value);
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
+      });
+    })();
+  </script>
+</body>
+</html>
