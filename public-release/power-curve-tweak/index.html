@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="sk">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SimplePlanes 2 – Power Curve Tweak</title>
-  <!-- Načíta celé interaktívne rozhranie Desmos kalkulačky -->
   <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
   <style>
     * { box-sizing: border-box; }
@@ -60,11 +59,10 @@
 <body>
   <div class="top-bar">
     <strong>SP2 Code:</strong>
-    <input id="sp2-output" type="text" readonly placeholder="Načítavam graf..." />
-    <button id="copy-btn" type="button">Kopírovať</button>
+    <input id="sp2-output" type="text" readonly placeholder="Loading graph..." />
+    <button id="copy-btn" type="button">Copy</button>
   </div>
 
-  <!-- Sem sa vykreslí celé plnohodnotné okno Desmosu -->
   <div id="calculator"></div>
 
   <script>
@@ -73,7 +71,6 @@
       const outputEl = document.getElementById('sp2-output');
       const copyBtn = document.getElementById('copy-btn');
 
-      // Spustí plnú verziu kalkulačky vrátane ľavého panela výrazov a klávesnice
       const Calc = Desmos.GraphingCalculator(elt, {
         expressions: true,
         keypad: true,
@@ -93,18 +90,24 @@
         const ay = helpers.ay.listValue || [];
         const m = helpers.m.listValue || [];
         const M = helpers.M.listValue || [];
-        if (!ax.length || ax.length !== m.length) return;
 
-        const code = ax.map((_, i) => [
+        if (!ax.length || !ay.length) {
+          outputEl.value = 'Missing A.x or A.y in graph';
+          return;
+        }
+
+        const count = Math.min(ax.length, ay.length);
+        const code = Array.from({ length: count }, (_, i) => [
           +ax[i].toFixed(3),
           +ay[i].toFixed(3),
-          +(m[i] || 0).toFixed(3),
-          +(M[i] || 0).toFixed(3)
+          +(m[i] ?? 0).toFixed(3),
+          +(M[i] ?? 0).toFixed(3)
         ].join(',')).join('|');
 
         outputEl.value = code;
 
-        const note = Calc.getState().expressions.list.find(
+        const state = Calc.getState();
+        const note = state.expressions.list.find(
           e => e.type === 'text' && typeof e.text === 'string' && e.text.startsWith('SP2_CODE')
         );
         if (note && note.text !== 'SP2_CODE:\n' + code) {
@@ -112,23 +115,4 @@
         }
       };
 
-      Object.values(helpers).forEach(h => h.observe('listValue', update));
-
-      // Načíta tvoj uložený graf
-      fetch('./graph-state.json')
-        .then(r => r.json())
-        .then(state => {
-          Calc.setState(state);
-          update();
-        });
-
-      copyBtn.addEventListener('click', async () => {
-        if (!outputEl.value) return;
-        await navigator.clipboard.writeText(outputEl.value);
-        copyBtn.textContent = 'Skopírované!';
-        setTimeout(() => { copyBtn.textContent = 'Kopírovať'; }, 1500);
-      });
-    })();
-  </script>
-</body>
-</html>
+      Object.values(helpers).forEach
