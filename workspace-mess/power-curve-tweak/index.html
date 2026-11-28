@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SimplePlanes 2 – Power Curve Tweak</title>
+  <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+    #calculator {
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div id="calculator"></div>
+
+  <script>
+    (() => {
+      const elt = document.getElementById('calculator');
+
+      const Calc = Desmos.GraphingCalculator(elt, {
+        expressions: true,
+        keypad: true,
+        settingsMenu: true,
+        zoomButtons: true
+      });
+      window.Calc = Calc;
+
+      fetch('./graph-state.json')
+        .then(r => {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(state => {
+          Calc.setState(state);
+
+          const hAx = Calc.HelperExpression({ latex: 'A.x' });
+          const hAy = Calc.HelperExpression({ latex: 'A.y' });
+          const hM = Calc.HelperExpression({ latex: 'm' });
+          const hBigM = Calc.HelperExpression({ latex: 'M' });
+
+          const writeCode = () => {
+            const ax = hAx.listValue || [];
+            const ay = hAy.listValue || [];
+            const m = hM.listValue || [];
+            const M = hBigM.listValue || [];
+
+            if (!ax.length || !ay.length) return;
+
+            const count = Math.min(ax.length, ay.length);
+            const code = Array.from({ length: count }, (_, i) => [
+              +ax[i].toFixed(3),
+              +ay[i].toFixed(3),
+              +(m[i] ?? 0).toFixed(3),
+              +(M[i] ?? 0).toFixed(3)
+            ].join(',')).join('|');
+
+            const note = Calc.getState().expressions.list.find(
+              e => e.type === 'text' && typeof e.text === 'string' && e.text.startsWith('SP2_CODE')
+            );
+
+            const nextText = 'SP2_CODE:\n' + code;
+            if (note && note.text !== nextText) {
+              Calc.setExpression({ id: note.id, type: 'text', text: nextText });
+            }
+          };
+
+          let timer = null;
+          const scheduleUpdate = () => {
+            clearTimeout(timer);
+            timer = setTimeout(writeCode, 150);
+          };
+
+          [hAx, hAy, hM, hBigM].forEach(h => h.observe('listValue', scheduleUpdate));
+          scheduleUpdate();
+        })
+        .catch(err => {
+          console.error('Failed to load graph-state.json:', err);
+        });
+    })();
+  </script>
+</body>
+</html>
