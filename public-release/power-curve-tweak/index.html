@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SimplePlanes 2 – Power Curve Tweak</title>
+  <!-- Načíta celé interaktívne rozhranie Desmos kalkulačky -->
+  <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #121417;
+      color: #f1f5f9;
+      display: flex;
+      flex-direction: column;
+    }
+    .top-bar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 14px;
+      background: #1e2229;
+      border-bottom: 1px solid #2e3440;
+    }
+    .top-bar strong {
+      white-space: nowrap;
+      font-size: 0.95rem;
+    }
+    #sp2-output {
+      flex: 1;
+      background: #0f1115;
+      color: #86efac;
+      border: 1px solid #2e3440;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.9rem;
+    }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    button:hover { background: #1d4ed8; }
+    #calculator {
+      flex: 1;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <strong>SP2 Code:</strong>
+    <input id="sp2-output" type="text" readonly placeholder="Načítavam graf..." />
+    <button id="copy-btn" type="button">Kopírovať</button>
+  </div>
+
+  <!-- Sem sa vykreslí celé plnohodnotné okno Desmosu -->
+  <div id="calculator"></div>
+
+  <script>
+    (() => {
+      const elt = document.getElementById('calculator');
+      const outputEl = document.getElementById('sp2-output');
+      const copyBtn = document.getElementById('copy-btn');
+
+      // Spustí plnú verziu kalkulačky vrátane ľavého panela výrazov a klávesnice
+      const Calc = Desmos.GraphingCalculator(elt, {
+        expressions: true,
+        keypad: true,
+        settingsMenu: true,
+        zoomButtons: true
+      });
+
+      const helpers = {
+        ax: Calc.HelperExpression({ latex: 'A.x' }),
+        ay: Calc.HelperExpression({ latex: 'A.y' }),
+        m: Calc.HelperExpression({ latex: 'm' }),
+        M: Calc.HelperExpression({ latex: 'M' })
+      };
+
+      const update = () => {
+        const ax = helpers.ax.listValue || [];
+        const ay = helpers.ay.listValue || [];
+        const m = helpers.m.listValue || [];
+        const M = helpers.M.listValue || [];
+        if (!ax.length || ax.length !== m.length) return;
+
+        const code = ax.map((_, i) => [
+          +ax[i].toFixed(3),
+          +ay[i].toFixed(3),
+          +(m[i] || 0).toFixed(3),
+          +(M[i] || 0).toFixed(3)
+        ].join(',')).join('|');
+
+        outputEl.value = code;
+
+        const note = Calc.getState().expressions.list.find(
+          e => e.type === 'text' && typeof e.text === 'string' && e.text.startsWith('SP2_CODE')
+        );
+        if (note && note.text !== 'SP2_CODE:\n' + code) {
+          Calc.setExpression({ id: note.id, type: 'text', text: 'SP2_CODE:\n' + code });
+        }
+      };
+
+      Object.values(helpers).forEach(h => h.observe('listValue', update));
+
+      // Načíta tvoj uložený graf
+      fetch('./graph-state.json')
+        .then(r => r.json())
+        .then(state => {
+          Calc.setState(state);
+          update();
+        });
+
+      copyBtn.addEventListener('click', async () => {
+        if (!outputEl.value) return;
+        await navigator.clipboard.writeText(outputEl.value);
+        copyBtn.textContent = 'Skopírované!';
+        setTimeout(() => { copyBtn.textContent = 'Kopírovať'; }, 1500);
+      });
+    })();
+  </script>
+</body>
+</html>
