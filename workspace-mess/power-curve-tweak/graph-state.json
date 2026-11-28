@@ -1,1 +1,744 @@
-{"version":11,"randomSeed":"62ddb092661c53416822cd88b1fe8379","graph":{"viewport":{"xmin":-0.31453672618026296,"ymin":-0.8279443030342198,"xmax":2.7392091624205586,"ymax":2.530160364397118},"__v12ViewportLatexStash":{"xmin":"-0.31453672618026296","xmax":"2.7392091624205586","ymin":"-0.8279443030342198","ymax":"2.530160364397118"}},"expressions":{"list":[{"type":"text","id":"dsm-metadata","text":"{\"version\":2,\"expressions\":{\"399\":{\"errorHidden\":true}}}","secret":true},{"type":"folder","id":"450","title":"data","collapsed":true},{"type":"expression","id":"430","folderId":"450","color":"#6042a6","latex":"h=\\left(x_{2},y_{2}\\right)","hidden":true},{"id":"418","type":"table","folderId":"450","columns":[{"values":["-0.1","0.464","0.907"],"hidden":true,"id":"416","color":"#2d70b3","latex":"x_{2}"},{"values":["0","0.645","1.037"],"dragMode":"XY","id":"417","color":"#388c46","latex":"y_{2}"}]},{"type":"expression","id":"427","folderId":"450","color":"#c74440","latex":"A=\\left(x_{1},y_{1}\\right)","hidden":true},{"id":"413","type":"table","folderId":"450","columns":[{"values":["0","0.54","1.007"],"hidden":true,"id":"411","color":"#388c46","latex":"x_{1}"},{"values":["0","0.81","0.378"],"dragMode":"XY","id":"412","color":"#fa7e19","latex":"y_{1}"}]},{"type":"expression","id":"431","folderId":"450","color":"#000000","latex":"H=\\left(x_{3},y_{3}\\right)","hidden":true},{"id":"423","type":"table","folderId":"450","columns":[{"values":["0.274","0.822","1.44"],"hidden":true,"id":"421","color":"#c74440","latex":"x_{3}"},{"values":["0","1.212","0.364"],"dragMode":"XY","id":"422","color":"#c74440","latex":"y_{3}"}]},{"type":"folder","id":"452","title":"math","collapsed":true},{"type":"expression","id":"426","folderId":"452","color":"#000000","latex":"m=\\frac{\\left(A.y-h.y\\right)}{\\left(A.x-h.x\\right)}"},{"type":"expression","id":"432","folderId":"452","color":"#c74440","latex":"M=\\frac{\\left(H.y-A.y\\right)}{\\left(H.x-A.x\\right)}"},{"type":"expression","id":"425","folderId":"452","color":"#6042a6","latex":"I=\\left[1...\\operatorname{length}\\left(x_{1}\\right)-1\\right]"},{"type":"expression","id":"433","folderId":"452","color":"#2d70b3","latex":"d=A.x\\left[I+1\\right]-A.x\\left[I\\right]"},{"type":"expression","id":"434","folderId":"452","color":"#388c46","latex":"X\\left(t\\right)=A.x\\left[I\\right]+t\\cdot d","hidden":true},{"type":"expression","id":"435","folderId":"452","color":"#6042a6","latex":"Y\\left(t\\right)=\\left(2t^{3}-3t^{2}+1\\right)A.y\\left[I\\right]+\\left(t^{3}-2t^{2}+t\\right)d\\cdot M\\left[I\\right]+\\left(-2t^{3}+3t^{2}\\right)A.y\\left[I+1\\right]+\\left(t^{3}-t^{2}\\right)d\\cdot m\\left[I+1\\right]","hidden":true},{"type":"expression","id":"429","folderId":"452","color":"#388c46","latex":"P=\\left[\\left(X\\left(t\\right)\\left[i\\right],Y\\left(t\\right)\\left[i\\right]\\right)\\operatorname{for}t=\\frac{\\left[1...N\\right]}{N},i=I\\right]","hidden":true},{"type":"expression","id":"466","folderId":"452","color":"#6042a6","latex":"T=\\left(P.x,\\frac{P.y}{P.x}\\right)","hidden":true},{"type":"expression","id":"469","folderId":"452","color":"#2d70b3","latex":"o_{1}=\\operatorname{round}\\left(P_{P}.x\\cdot100\\right)"},{"type":"expression","id":"472","folderId":"452","color":"#2d70b3","latex":"o_{2}=\\operatorname{round}\\left(P_{P}.y\\cdot100\\right)"},{"type":"expression","id":"471","folderId":"452","color":"#2d70b3","latex":"o_{3}=\\operatorname{round}\\left(T_{P}.x\\cdot100\\right)"},{"type":"expression","id":"470","folderId":"452","color":"#2d70b3","latex":"o_{4}=\\operatorname{round}\\left(T_{P}.y\\cdot100\\right)"},{"type":"folder","id":"457","title":"draw","collapsed":true},{"type":"text","id":"453","folderId":"457","text":"Power curve"},{"type":"expression","id":"436","folderId":"457","color":"#000000","latex":"\\left(X\\left(t\\right),Y\\left(t\\right)\\right)"},{"type":"text","id":"455","folderId":"457","text":"Torque curve"},{"type":"expression","id":"444","folderId":"457","color":"#2d70b3","latex":"\\left(X\\left(t\\right),\\frac{Y\\left(t\\right)}{X\\left(t\\right)}\\right)"},{"type":"text","id":"447","folderId":"457","text":"handle LEFT line"},{"type":"expression","id":"428","folderId":"457","color":"#388c46","latex":"A+\\left(h-A\\right)t","lineStyle":"DASHED"},{"type":"text","id":"449","folderId":"457","text":"handle RIGHT line"},{"type":"expression","id":"445","folderId":"457","color":"#c74440","latex":"A+\\left(H-A\\right)t","lineStyle":"DASHED"},{"type":"expression","id":"467","folderId":"457","color":"#000000","latex":"P_{P}=P\\left[P.y=\\max\\left(P.y\\right)\\right]","showLabel":true,"label":"${o_{2}}%t @${o_{1}}%","pointSize":"15","movablePointSize":"15","__stashed_V12PointStyle":"DIAMOND"},{"type":"expression","id":"468","folderId":"457","color":"#2d70b3","latex":"T_{P}=T\\left[T.y=\\max\\left(T.y\\right)\\right]","showLabel":true,"label":"${o_{4}}%t @${o_{3}}%","pointSize":"15","movablePointSize":"15","__stashed_V12PointStyle":"DIAMOND"},{"type":"folder","id":"462","title":"input","collapsed":true},{"type":"text","id":"460","folderId":"462","text":"peak search resolution"},{"type":"expression","id":"458","folderId":"462","color":"#6042a6","latex":"N=10","slider":{"hardMin":true,"hardMax":true,"min":"10","step":"10"}},{"type":"folder","id":"464","title":"output"},{"type":"text","id":"480","folderId":"464","text":"1. ctrl+shift+J or F12 to open console"},{"type":"text","id":"483","folderId":"464","text":"2. paste code below"},{"type":"text","id":"527","folderId":"464","text":"(() => {\n  const helpers = {\n    ax: Calc.HelperExpression({ latex: 'A.x' }),\n    ay: Calc.HelperExpression({ latex: 'A.y' }),\n    m: Calc.HelperExpression({ latex: 'm' }),\n    M: Calc.HelperExpression({ latex: 'M' })\n  };\n\n  const update = () => {\n    const ax = helpers.ax.listValue || [];\n    const ay = helpers.ay.listValue || [];\n    const m = helpers.m.listValue || [];\n    const M = helpers.M.listValue || [];\n    if (!ax.length || ax.length !== m.length) return;\n\n    const code = ax.map((_, i) => [\n      +ax[i].toFixed(3),\n      +ay[i].toFixed(3),\n      +(m[i] || 0).toFixed(3),\n      +(M[i] || 0).toFixed(3)\n    ].join(',')).join('|');\n\n    const note = Calc.getState().expressions.list.find(e => e.type === 'text' && e.text.startsWith('SP2_CODE'));\n    if (note && note.text !== 'SP2_CODE:\\n' + code) {\n      Calc.setExpression({ id: note.id, type: 'text', text: 'SP2_CODE:\\n' + code });\n    }\n  };\n\n  Object.values(helpers).forEach(h => h.observe('listValue', update));\n  update();\n})();"},{"type":"text","id":"485","text":"SP2_CODE:\n0,0,0,0|0.54,0.81,2.171,1.426|1.007,0.378,-6.59,-0.032"}]},"includeFunctionParametersInRandomSeed":true,"doNotMigrateMovablePointStyle":true,"backmigrated":15}
+{
+    "version": 11,
+    "randomSeed": "62ddb092661c53416822cd88b1fe8379",
+    "graph": {
+        "viewport": {
+            "xmin": -0.19020504660981774,
+            "ymin": -2.09102112582255,
+            "xmax": 2.355722728621001,
+            "ymax": 3.407031104512516
+        },
+        "showGrid": false,
+        "xAxisNumbers": false,
+        "yAxisNumbers": false,
+        "polarNumbers": false,
+        "__v12ViewportLatexStash": {
+            "xmin": "-0.19020504660981774",
+            "xmax": "2.355722728621001",
+            "ymin": "-2.09102112582255",
+            "ymax": "3.407031104512516"
+        }
+    },
+    "expressions": {
+        "list": [
+            {
+                "type": "text",
+                "id": "dsm-metadata",
+                "text": "{\"version\":2,\"expressions\":{\"399\":{\"errorHidden\":true}}}",
+                "secret": true
+            },
+            {
+                "type": "text",
+                "id": "485",
+                "text": "SP2_CODE:\n<ERR: not on github>"
+            },
+            {
+                "type": "folder",
+                "id": "591",
+                "title": "Input (readout only)",
+                "collapsed": true
+            },
+            {
+                "type": "text",
+                "id": "593",
+                "folderId": "591",
+                "text": "Input your Max power here"
+            },
+            {
+                "type": "expression",
+                "id": "573",
+                "folderId": "591",
+                "color": "#6042a6",
+                "latex": "P_{i}=100",
+                "slider": {
+                    "hardMin": true,
+                    "hardMax": true,
+                    "min": "1",
+                    "max": "100",
+                    "step": "1"
+                }
+            },
+            {
+                "type": "text",
+                "id": "595",
+                "folderId": "591",
+                "text": "Input your Max torque here"
+            },
+            {
+                "type": "expression",
+                "id": "580",
+                "folderId": "591",
+                "color": "#6042a6",
+                "latex": "T_{i}=100",
+                "slider": {
+                    "hardMin": true,
+                    "hardMax": true,
+                    "min": "1",
+                    "max": "100",
+                    "step": "1"
+                }
+            },
+            {
+                "type": "expression",
+                "id": "572",
+                "color": "#000000",
+                "latex": "y>-2",
+                "lines": false,
+                "fillOpacity": "0.3"
+            },
+            {
+                "type": "folder",
+                "id": "450",
+                "title": "data",
+                "collapsed": true
+            },
+            {
+                "type": "expression",
+                "id": "430",
+                "folderId": "450",
+                "color": "#6042a6",
+                "latex": "h=\\left(x_{2},y_{2}\\right)",
+                "hidden": true
+            },
+            {
+                "id": "418",
+                "type": "table",
+                "folderId": "450",
+                "columns": [
+                    {
+                        "values": [
+                            "-0.1",
+                            "0.56",
+                            "0.747"
+                        ],
+                        "hidden": true,
+                        "id": "416",
+                        "color": "#2d70b3",
+                        "latex": "x_{2}"
+                    },
+                    {
+                        "values": [
+                            "0",
+                            "0.47",
+                            "1.266"
+                        ],
+                        "dragMode": "XY",
+                        "id": "417",
+                        "color": "#388c46",
+                        "latex": "y_{2}"
+                    }
+                ]
+            },
+            {
+                "type": "expression",
+                "id": "427",
+                "folderId": "450",
+                "color": "#c74440",
+                "latex": "A=\\left(x_{1},y_{1}\\right)",
+                "hidden": true
+            },
+            {
+                "id": "413",
+                "type": "table",
+                "folderId": "450",
+                "columns": [
+                    {
+                        "values": [
+                            "0",
+                            "0.607",
+                            "1"
+                        ],
+                        "hidden": true,
+                        "id": "411",
+                        "color": "#388c46",
+                        "latex": "x_{1}"
+                    },
+                    {
+                        "values": [
+                            "0",
+                            "0.565",
+                            "1"
+                        ],
+                        "dragMode": "XY",
+                        "id": "412",
+                        "color": "#fa7e19",
+                        "latex": "y_{1}"
+                    }
+                ]
+            },
+            {
+                "type": "expression",
+                "id": "431",
+                "folderId": "450",
+                "color": "#000000",
+                "latex": "H=\\left(x_{3},y_{3}\\right)",
+                "hidden": true
+            },
+            {
+                "id": "423",
+                "type": "table",
+                "folderId": "450",
+                "columns": [
+                    {
+                        "values": [
+                            "0.1",
+                            "0.72",
+                            "1.1"
+                        ],
+                        "hidden": true,
+                        "id": "421",
+                        "color": "#c74440",
+                        "latex": "x_{3}"
+                    },
+                    {
+                        "values": [
+                            "0",
+                            "0.782",
+                            "1"
+                        ],
+                        "dragMode": "XY",
+                        "id": "422",
+                        "color": "#c74440",
+                        "latex": "y_{3}"
+                    }
+                ]
+            },
+            {
+                "type": "folder",
+                "id": "452",
+                "title": "math",
+                "collapsed": true
+            },
+            {
+                "type": "text",
+                "id": "603",
+                "folderId": "452",
+                "text": "slope of handles"
+            },
+            {
+                "type": "expression",
+                "id": "426",
+                "folderId": "452",
+                "color": "#000000",
+                "latex": "m=\\frac{\\left(A.y-h.y\\right)}{\\left(A.x-h.x\\right)}"
+            },
+            {
+                "type": "expression",
+                "id": "432",
+                "folderId": "452",
+                "color": "#c74440",
+                "latex": "M=\\frac{\\left(H.y-A.y\\right)}{\\left(H.x-A.x\\right)}"
+            },
+            {
+                "type": "text",
+                "id": "601",
+                "folderId": "452",
+                "text": "segments counter"
+            },
+            {
+                "type": "expression",
+                "id": "425",
+                "folderId": "452",
+                "color": "#6042a6",
+                "latex": "I=\\left[1...\\operatorname{length}\\left(x_{1}\\right)-1\\right]"
+            },
+            {
+                "type": "text",
+                "id": "605",
+                "folderId": "452",
+                "text": "segment distance"
+            },
+            {
+                "type": "expression",
+                "id": "433",
+                "folderId": "452",
+                "color": "#2d70b3",
+                "latex": "d=A.x\\left[I+1\\right]-A.x\\left[I\\right]"
+            },
+            {
+                "type": "expression",
+                "id": "434",
+                "folderId": "452",
+                "color": "#388c46",
+                "latex": "X\\left(t\\right)=A.x\\left[I\\right]+t\\cdot d",
+                "hidden": true
+            },
+            {
+                "type": "expression",
+                "id": "435",
+                "folderId": "452",
+                "color": "#6042a6",
+                "latex": "Y\\left(t\\right)=\\left(2t^{3}-3t^{2}+1\\right)A.y\\left[I\\right]+\\left(t^{3}-2t^{2}+t\\right)d\\cdot M\\left[I\\right]+\\left(-2t^{3}+3t^{2}\\right)A.y\\left[I+1\\right]+\\left(t^{3}-t^{2}\\right)d\\cdot m\\left[I+1\\right]",
+                "hidden": true
+            },
+            {
+                "type": "expression",
+                "id": "429",
+                "folderId": "452",
+                "color": "#388c46",
+                "latex": "P=\\left[\\left(X\\left(t\\right)\\left[i\\right],Y\\left(t\\right)\\left[i\\right]\\right)\\operatorname{for}t=\\frac{\\left[1...N\\right]}{N},i=I\\right]",
+                "hidden": true
+            },
+            {
+                "type": "expression",
+                "id": "466",
+                "folderId": "452",
+                "color": "#6042a6",
+                "latex": "T=\\left(P.x,\\frac{P.y}{P.x}\\right)",
+                "hidden": true
+            },
+            {
+                "type": "text",
+                "id": "460",
+                "folderId": "452",
+                "text": "peak search resolution"
+            },
+            {
+                "type": "expression",
+                "id": "458",
+                "folderId": "452",
+                "color": "#6042a6",
+                "latex": "N=20",
+                "slider": {
+                    "hardMin": true,
+                    "hardMax": true,
+                    "min": "20",
+                    "max": "20",
+                    "step": "10"
+                }
+            },
+            {
+                "type": "expression",
+                "id": "489",
+                "folderId": "452",
+                "color": "#6042a6",
+                "latex": "n=\\operatorname{length}\\left(A\\right)-1"
+            },
+            {
+                "type": "folder",
+                "id": "457",
+                "title": "draw",
+                "collapsed": true
+            },
+            {
+                "type": "text",
+                "id": "453",
+                "folderId": "457",
+                "text": "Power curve"
+            },
+            {
+                "type": "expression",
+                "id": "436",
+                "folderId": "457",
+                "color": "#c74440",
+                "latex": "\\left(X\\left(t\\right),Y\\left(t\\right)\\right)",
+                "parametricDomain": {
+                    "min": "",
+                    "max": "1"
+                }
+            },
+            {
+                "type": "text",
+                "id": "455",
+                "folderId": "457",
+                "text": "Torque curve"
+            },
+            {
+                "type": "expression",
+                "id": "444",
+                "folderId": "457",
+                "color": "#2d70b3",
+                "latex": "\\left(X\\left(t\\right),\\frac{Y\\left(t\\right)}{X\\left(t\\right)}\\right)"
+            },
+            {
+                "type": "text",
+                "id": "447",
+                "folderId": "457",
+                "text": "handle LEFT line"
+            },
+            {
+                "type": "expression",
+                "id": "428",
+                "folderId": "457",
+                "color": "#388c46",
+                "latex": "A+\\left(h-A\\right)t",
+                "lineStyle": "DASHED"
+            },
+            {
+                "type": "text",
+                "id": "449",
+                "folderId": "457",
+                "text": "handle RIGHT line"
+            },
+            {
+                "type": "expression",
+                "id": "445",
+                "folderId": "457",
+                "color": "#c74440",
+                "latex": "A+\\left(H-A\\right)t",
+                "lineStyle": "DASHED"
+            },
+            {
+                "type": "expression",
+                "id": "467",
+                "folderId": "457",
+                "color": "#000000",
+                "latex": "P_{P}=P\\left[P.y=\\max\\left(P.y\\right)\\right]",
+                "showLabel": true,
+                "label": "P: ${o_{2}}% @${o_{1}}%",
+                "labelOrientation": "above",
+                "suppressTextOutline": true,
+                "pointSize": "15",
+                "movablePointSize": "15",
+                "__stashed_V12PointStyle": "DIAMOND"
+            },
+            {
+                "type": "expression",
+                "id": "468",
+                "folderId": "457",
+                "color": "#2d70b3",
+                "latex": "T_{P}=T\\left[T.y=\\max\\left(T.y\\right)\\right]",
+                "showLabel": true,
+                "label": "T: ${o_{4}}% @${o_{3}}%",
+                "labelOrientation": "above",
+                "suppressTextOutline": true,
+                "pointSize": "15",
+                "movablePointSize": "15",
+                "__stashed_V12PointStyle": "DIAMOND"
+            },
+            {
+                "type": "expression",
+                "id": "550",
+                "folderId": "457",
+                "color": "#000000",
+                "latex": "y=P_{P}.y",
+                "lineStyle": "DASHED",
+                "lineWidth": "1.5"
+            },
+            {
+                "type": "expression",
+                "id": "558",
+                "folderId": "457",
+                "color": "#000000",
+                "latex": "x=P_{P}.x\\ \\left\\{0<y<P_{P}.y\\right\\}",
+                "lineStyle": "DOTTED",
+                "lineWidth": "1.5"
+            },
+            {
+                "type": "expression",
+                "id": "551",
+                "folderId": "457",
+                "color": "#2d70b3",
+                "latex": "y=T_{P}.y",
+                "lineStyle": "DASHED",
+                "lineWidth": "1.5"
+            },
+            {
+                "type": "expression",
+                "id": "559",
+                "folderId": "457",
+                "color": "#2d70b3",
+                "latex": "x=T_{P}.x\\ \\left\\{0<y<T_{P}.y\\right\\}",
+                "lineStyle": "DOTTED",
+                "lineWidth": "1.5"
+            },
+            {
+                "type": "expression",
+                "id": "552",
+                "folderId": "457",
+                "color": "#000000",
+                "latex": "x=1\\left\\{y>0\\right\\}",
+                "lineWidth": "1.5"
+            },
+            {
+                "type": "expression",
+                "id": "553",
+                "folderId": "457",
+                "color": "#000000",
+                "latex": "y=1\\left\\{0<x<1\\right\\}",
+                "lineWidth": "1.5"
+            },
+            {
+                "type": "folder",
+                "id": "547",
+                "title": "actions and buttons",
+                "collapsed": true
+            },
+            {
+                "type": "text",
+                "id": "542",
+                "folderId": "547",
+                "text": "add point and regroup everything"
+            },
+            {
+                "type": "expression",
+                "id": "540",
+                "folderId": "547",
+                "color": "#000000",
+                "latex": "R_{4}=x_{1}\\to\\frac{\\left[0...n+1\\right]}{n+1},y_{1}\\to\\frac{\\left[0...n+1\\right]}{n+1},x_{2}\\to\\frac{\\left[0...n+1\\right]}{n+1}-0.1,y_{2}\\to\\frac{\\left[0...n+1\\right]}{n+1},x_{3}\\to\\frac{\\left[0...n+1\\right]}{n+1}+0.1,y_{3}\\to\\frac{\\left[0...n+1\\right]}{n+1}"
+            },
+            {
+                "type": "text",
+                "id": "545",
+                "folderId": "547",
+                "text": "remove point and regroup everything"
+            },
+            {
+                "type": "expression",
+                "id": "543",
+                "folderId": "547",
+                "color": "#000000",
+                "latex": "R_{5}=x_{1}\\to\\frac{\\left[0...n-1\\right]}{n-1},y_{1}\\to\\frac{\\left[0...n-1\\right]}{n-1},x_{2}\\to\\frac{\\left[0...n-1\\right]}{n-1}-0.1,y_{2}\\to\\frac{\\left[0...n-1\\right]}{n-1},x_{3}\\to\\frac{\\left[0...n-1\\right]}{n-1}+0.1,y_{3}\\to\\frac{\\left[0...n-1\\right]}{n-1}"
+            },
+            {
+                "type": "expression",
+                "id": "526",
+                "folderId": "547",
+                "color": "#000000",
+                "latex": "\\left(1.5,0.6\\right)",
+                "showLabel": true,
+                "label": "CLICK TO ADD POINT",
+                "dragMode": "NONE",
+                "labelOrientation": "right",
+                "suppressTextOutline": true,
+                "clickableInfo": {
+                    "enabled": true,
+                    "latex": "R_{4}"
+                },
+                "__stashed_V12PointStyle": "PLUS"
+            },
+            {
+                "type": "expression",
+                "id": "527",
+                "folderId": "547",
+                "color": "#000000",
+                "latex": "\\left(1.5,0.5\\right)",
+                "showLabel": true,
+                "label": "CLICK TO REMOVE POINT",
+                "pointStyle": "CROSS",
+                "dragMode": "NONE",
+                "labelOrientation": "right",
+                "suppressTextOutline": true,
+                "clickableInfo": {
+                    "enabled": true,
+                    "latex": "R_{5}"
+                }
+            },
+            {
+                "type": "folder",
+                "id": "589",
+                "title": "readout",
+                "collapsed": true
+            },
+            {
+                "type": "expression",
+                "id": "568",
+                "folderId": "589",
+                "color": "#6042a6",
+                "latex": "L=0.45",
+                "slider": {
+                    "hardMin": true,
+                    "hardMax": true,
+                    "min": "0",
+                    "max": "1",
+                    "step": "0.01"
+                }
+            },
+            {
+                "type": "expression",
+                "id": "569",
+                "folderId": "589",
+                "color": "#000000",
+                "latex": "\\left(L,-0.1\\right)",
+                "showLabel": true,
+                "label": "Drag me: ${L_{o}}%",
+                "labelOrientation": "right",
+                "suppressTextOutline": true
+            },
+            {
+                "type": "expression",
+                "id": "576",
+                "folderId": "589",
+                "color": "#c74440",
+                "latex": "\\left(L,-0.2\\right)",
+                "showLabel": true,
+                "label": "${P_{o}} Hp",
+                "dragMode": "NONE",
+                "labelOrientation": "right",
+                "suppressTextOutline": true,
+                "__stashed_V12PointStyle": "SQUARE"
+            },
+            {
+                "type": "expression",
+                "id": "577",
+                "folderId": "589",
+                "color": "#2d70b3",
+                "latex": "\\left(L,-0.25\\right)",
+                "showLabel": true,
+                "label": "${T_{o}} ft-lb",
+                "dragMode": "NONE",
+                "labelOrientation": "right",
+                "suppressTextOutline": true,
+                "__stashed_V12PointStyle": "SQUARE"
+            },
+            {
+                "type": "expression",
+                "id": "575",
+                "folderId": "589",
+                "color": "#2d70b3",
+                "latex": "x=L\\ \\ \\left\\{0<y<T_{L}\\right\\}",
+                "lineStyle": "DASHED"
+            },
+            {
+                "type": "expression",
+                "id": "570",
+                "folderId": "589",
+                "color": "#c74440",
+                "latex": "x=L\\ \\ \\left\\{0<y<Y_{L}\\right\\}",
+                "lineStyle": "DASHED"
+            },
+            {
+                "type": "expression",
+                "id": "574",
+                "folderId": "589",
+                "color": "#000000",
+                "latex": "P_{o}=\\operatorname{round}\\left(\\frac{P_{i}\\cdot Y_{L}}{P_{P}.y}\\right)"
+            },
+            {
+                "type": "expression",
+                "id": "579",
+                "folderId": "589",
+                "color": "#000000",
+                "latex": "T_{o}=\\operatorname{round}\\left(\\frac{T_{i}\\cdot T_{L}}{T_{P}.y}\\right)"
+            },
+            {
+                "type": "expression",
+                "id": "581",
+                "folderId": "589",
+                "color": "#388c46",
+                "latex": "L_{o}=100\\cdot L"
+            },
+            {
+                "type": "expression",
+                "id": "469",
+                "folderId": "589",
+                "color": "#2d70b3",
+                "latex": "o_{1}=\\operatorname{round}\\left(P_{P}.x\\cdot100\\right)"
+            },
+            {
+                "type": "expression",
+                "id": "472",
+                "folderId": "589",
+                "color": "#2d70b3",
+                "latex": "o_{2}=\\operatorname{round}\\left(P_{P}.y\\cdot100\\right)"
+            },
+            {
+                "type": "expression",
+                "id": "471",
+                "folderId": "589",
+                "color": "#2d70b3",
+                "latex": "o_{3}=\\operatorname{round}\\left(T_{P}.x\\cdot100\\right)"
+            },
+            {
+                "type": "expression",
+                "id": "470",
+                "folderId": "589",
+                "color": "#2d70b3",
+                "latex": "o_{4}=\\operatorname{round}\\left(T_{P}.y\\cdot100\\right)"
+            },
+            {
+                "type": "text",
+                "id": "685",
+                "folderId": "589",
+                "text": "which segment is cursor in? + if in both, pick one"
+            },
+            {
+                "type": "expression",
+                "id": "679",
+                "folderId": "589",
+                "color": "#2d70b3",
+                "latex": "i_{akt}=\\max\\left(1,\\sum_{I=1}^{n}\\left(I\\cdot\\left\\{A.x[I]<L\\le A.x[I+1]:1,0\\right\\}\\right)\\right)"
+            },
+            {
+                "type": "text",
+                "id": "687",
+                "folderId": "589",
+                "text": "where in segment range cursor is in"
+            },
+            {
+                "type": "expression",
+                "id": "676",
+                "folderId": "589",
+                "color": "#6042a6",
+                "latex": "t_{L}=\\sum_{I=1}^{n}\\left(\\frac{L-A.x[I]}{d[I]}\\cdot\\left\\{A.x[I]\\le L\\le A.x[I+1]:1,0\\right\\}\\right)"
+            },
+            {
+                "type": "expression",
+                "id": "680",
+                "folderId": "589",
+                "color": "#388c46",
+                "latex": "Y_{L}=Y\\left(t_{L}\\right)\\left[i_{akt}\\right]"
+            },
+            {
+                "type": "expression",
+                "id": "682",
+                "folderId": "589",
+                "color": "#000000",
+                "latex": "T_{L}=\\frac{Y_{L}}{L}"
+            },
+            {
+                "type": "expression",
+                "id": "678",
+                "folderId": "589",
+                "color": "#c74440",
+                "latex": "\\left(L,Y_{L}\\right)",
+                "pointStyle": "OPEN"
+            },
+            {
+                "type": "expression",
+                "id": "683",
+                "folderId": "589",
+                "color": "#2d70b3",
+                "latex": "\\left(L,T_{L}\\right)",
+                "pointStyle": "OPEN"
+            },
+            {
+                "type": "folder",
+                "id": "583",
+                "title": "Pick a sound (turn ON speaker on top to hear it)",
+                "collapsed": true
+            },
+            {
+                "type": "expression",
+                "id": "713",
+                "folderId": "583",
+                "color": "#6042a6",
+                "latex": "S_{ound}=0",
+                "slider": {
+                    "hardMin": true,
+                    "hardMax": true,
+                    "min": "0",
+                    "max": "2",
+                    "step": "1"
+                }
+            },
+            {
+                "type": "expression",
+                "id": "584",
+                "folderId": "583",
+                "color": "#000000",
+                "latex": "\\operatorname{tone}\\left(10+\\left[1.3,1.8,2\\right]\\cdot L_{o},1\\right)\\ \\left\\{S_{ound}=1\\right\\}"
+            },
+            {
+                "type": "expression",
+                "id": "695",
+                "folderId": "583",
+                "color": "#c74440",
+                "latex": "\\operatorname{tone}\\left(\\left(100+150L\\right)^{\\left[0.95,1,1.02\\right]},1\\right)\\left\\{S_{ound}=2\\right\\}"
+            }
+        ]
+    },
+    "includeFunctionParametersInRandomSeed": true,
+    "doNotMigrateMovablePointStyle": true,
+    "backmigrated": 15
+}
