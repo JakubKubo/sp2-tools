@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SimplePlanes 2 – Power Curve Tweak</title>
+  <title>SimplePlanes 2 – Power Curve Tweak (Debug)</title>
   <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
   <style>
     * { box-sizing: border-box; }
@@ -25,7 +25,10 @@
 
   <script>
     (() => {
+      console.log('[1] Script started');
+
       const elt = document.getElementById('calculator');
+      console.log('[2] #calculator element:', elt);
 
       const Calc = Desmos.GraphingCalculator(elt, {
         expressions: true,
@@ -33,6 +36,8 @@
         settingsMenu: true,
         zoomButtons: true
       });
+      window.Calc = Calc;
+      console.log('[3] Desmos calculator initialized');
 
       const helpers = {
         ax: Calc.HelperExpression({ latex: 'A.x' }),
@@ -40,13 +45,31 @@
         m: Calc.HelperExpression({ latex: 'm' }),
         M: Calc.HelperExpression({ latex: 'M' })
       };
+      console.log('[4] HelperExpressions created');
 
       const update = () => {
+        console.log('[update] triggered');
+
         const ax = helpers.ax.listValue || [];
         const ay = helpers.ay.listValue || [];
         const m = helpers.m.listValue || [];
         const M = helpers.M.listValue || [];
-        if (!ax.length || ax.length !== m.length) return;
+
+        console.log('[update] values:', {
+          axLength: ax.length,
+          ayLength: ay.length,
+          mLength: m.length,
+          MLength: M.length,
+          ax,
+          ay,
+          m,
+          M
+        });
+
+        if (!ax.length || ax.length !== m.length) {
+          console.warn('[update] stopped: ax is empty or ax.length !== m.length');
+          return;
+        }
 
         const code = ax.map((_, i) => [
           +ax[i].toFixed(3),
@@ -55,24 +78,51 @@
           +(M[i] || 0).toFixed(3)
         ].join(',')).join('|');
 
-        const note = Calc.getState().expressions.list.find(
+        console.log('[update] generated code:', code);
+
+        const state = Calc.getState();
+        const note = state.expressions.list.find(
           e => e.type === 'text' && typeof e.text === 'string' && e.text.startsWith('SP2_CODE')
         );
-        if (note && note.text !== 'SP2_CODE:\n' + code) {
-          Calc.setExpression({ id: note.id, type: 'text', text: 'SP2_CODE:\n' + code });
+        console.log('[update] found note:', note);
+
+        if (!note) {
+          console.warn('[update] stopped: SP2_CODE text note not found');
+          return;
+        }
+
+        const nextText = 'SP2_CODE:\n' + code;
+        if (note.text !== nextText) {
+          console.log('[update] updating note text...');
+          Calc.setExpression({ id: note.id, type: 'text', text: nextText });
+          console.log('[update] note updated');
+        } else {
+          console.log('[update] note text already up to date');
         }
       };
 
-      Object.values(helpers).forEach(h => h.observe('listValue', update));
+      Object.entries(helpers).forEach(([key, h]) => {
+        h.observe('listValue', () => {
+          console.log(`[observer] ${key}.listValue changed:`, h.listValue);
+          update();
+        });
+      });
 
+      console.log('[5] Fetching ./graph-state.json...');
       fetch('./graph-state.json')
         .then(r => {
+          console.log('[6] Fetch response status:', r.status, r.ok);
           if (!r.ok) throw new Error('HTTP ' + r.status);
           return r.json();
         })
         .then(state => {
+          console.log('[7] Parsed JSON state, expressions count:', state?.expressions?.list?.length);
           Calc.setState(state);
+          console.log('[8] Calc.setState completed');
           update();
+        })
+        .catch(err => {
+          console.error('[ERROR] Failed in fetch/setState:', err);
         });
     })();
   </script>
